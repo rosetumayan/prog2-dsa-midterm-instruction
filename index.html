@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming 2 and DSA Midterm Assessment [Part 2]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #1e293b;
+            --accent: #3b82f6;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Console Styles */
+        .console-container {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 0;
+            font-family: 'Fira Code', monospace;
+            color: #e2e8f0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .console-top-bar {
+            background: #1e293b;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .console-screen {
+            height: 460px;
+            padding: 24px;
+            overflow-y: auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .red { background: #ef4444; }
+        .yellow { background: #f59e0b; }
+        .green { background: #10b981; }
+
+        .highlight-text { color: #60a5fa; font-weight: bold; }
+        .success-text { color: #4ade80; }
+        .error-text { color: #f87171; }
+        .warning-text { color: #fbbf24; }
+        .muted-text { color: #94a3b8; }
+
+        .console-btn {
+            background: #334155;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            margin-top: 10px;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .console-btn:hover { background: #475569; border-color: #60a5fa; }
+        .console-btn:active { transform: translateY(1px); }
+
+        .rubric-table th {
+            background-color: #f1f5f9;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-12 px-6 text-center shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold tracking-tight mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Programming 2 and DSA Midterm Assessment</h1>
+            <p class="text-white text-xl font-medium mb-4">Midterm Assessment [Part 2]</p>
+            <p class="text-slate-400 text-lg">Library Management System</p>
+        </div>
+    </header>
+
+    <nav class="sticky-nav bg-white/80 backdrop-blur-md border-b border-slate-200 py-4 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="font-bold text-slate-800 tracking-tighter">ASSESSMENT_PORTAL.EXE</div>
+            <div class="flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#scenario" class="hover:text-blue-600 transition">Scenario</a>
+                <a href="#challenge" class="hover:text-blue-600 transition">Requirements</a>
+                <a href="#simulation" class="hover:text-blue-600 transition">Interactive Demo</a>
+                <a href="#rubrics" class="hover:text-blue-600 transition">Grading Rubrics</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 mt-12 space-y-16">
+
+        <!-- Scenario Section -->
+        <section id="scenario" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-8 bg-blue-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-slate-900">The Scenario</h2>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+                <p class="text-slate-700 leading-relaxed">
+                    The library has recently opened <strong>Room A</strong>, a shared study area that can accommodate a maximum of <strong>5 students</strong> at a time. Due to high demand, the library needs a system to manage access. Students must request a seat, and the Librarian must approve or decline these requests based on current room capacity.
+                </p>
+            </div>
+        </section>
+
+        <!-- Requirements Section -->
+        <section id="challenge" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-8 bg-emerald-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-emerald-900">Project Requirements</h2>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            Student Module
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs font-bold bg-emerald-200 text-emerald-800 px-2 py-1 rounded">NEW MENU</span>
+                                <p class="text-sm font-semibold text-emerald-900 mt-1">Room A booking menu</p>
+                                <p class="text-xs text-emerald-700">A sub-menu triggered by Option 5 of the Student Main Menu. It must display the current occupancy (e.g., 4/5) and ask the user "Would you like to book a seat? (Y/N)".</p>
+                            </div>
+                            <ul class="list-disc ml-6 text-emerald-900 space-y-1 text-sm">
+                                <li>Check for duplicates in the room and the request queue.</li>
+                                <li>Only add to queue if the student confirms with "Y".</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            Librarian Module
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs font-bold bg-emerald-200 text-emerald-800 px-2 py-1 rounded">NEW MENU</span>
+                                <p class="text-sm font-semibold text-emerald-900 mt-1">Process Room A Requests</p>
+                                <p class="text-xs text-emerald-700">A management interface triggered by Option 5 of the Admin Main Menu. It must show the student at the head of the queue.</p>
+                            </div>
+                            <ul class="list-disc ml-6 text-emerald-900 space-y-1 text-sm">
+                                <li>Enforce FIFO (First-In-First-Out) for all seat requests.</li>
+                                <li>Strictly limit total occupants to 5.</li>
+                                <li>Allow "Approve", "Decline", or "Exit" actions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Console Simulation -->
+        <section id="simulation" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-8 bg-slate-800 rounded-full"></div>
+                <h2 class="text-2xl font-bold">Interactive Console Demo</h2>
+            </div>
+            
+            <div class="console-container" id="consoleApp">
+                <div class="console-top-bar">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <span class="ml-4 text-xs font-medium text-slate-400">C:\Users\Student\LibrarySystem.exe</span>
+                </div>
+                
+                <div class="console-screen" id="display">
+                    <!-- Dynamic Content via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Grading Rubrics -->
+        <section id="rubrics" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-8 bg-indigo-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold">Grading Rubrics</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Programming 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="bg-indigo-900 text-white p-4 font-bold tracking-wider uppercase text-xs">Programming 2 Criteria (50 Points Total)</div>
+                    <table class="w-full text-sm rubric-table">
+                        <thead>
+                            <tr>
+                                <th class="p-4 text-left">Criteria</th>
+                                <th class="p-4 text-left">Description</th>
+                                <th class="p-4 text-center">Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4 font-semibold">Method Integration</td>
+                                <td class="p-4">Logic is cleanly placed in reusable methods; sub-menus are correctly structured and linked to the main menu.</td>
+                                <td class="p-4 text-center font-bold">25</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Input Validation</td>
+                                <td class="p-4">Robust handling of student inputs, character confirmation (Y/N), and invalid menu choices.</td>
+                                <td class="p-4 text-center font-bold">15</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Capacity Control Logic</td>
+                                <td class="p-4">Implements logic to stop approvals when the 5-seat limit is reached, providing clear feedback.</td>
+                                <td class="p-4 text-center font-bold">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- DSA -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="bg-emerald-900 text-white p-4 font-bold tracking-wider uppercase text-xs">DSA Criteria (50 Points Total)</div>
+                    <table class="w-full text-sm rubric-table">
+                        <thead>
+                            <tr>
+                                <th class="p-4 text-left">Criteria</th>
+                                <th class="p-4 text-left">Description</th>
+                                <th class="p-4 text-center">Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4 font-semibold">Queue Implementation</td>
+                                <td class="p-4">Correct application of Queue data structures to ensure FIFO behavior for room requests.</td>
+                                <td class="p-4 text-center font-bold">20</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">State Management</td>
+                                <td class="p-4">Accurate tracking of student data across multiple collections (Queue, List, etc.).</td>
+                                <td class="p-4 text-center font-bold">10</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Verification Efficiency</td>
+                                <td class="p-4">Efficiently traverses collections to prevent duplicate entries in both queue and room.</td>
+                                <td class="p-4 text-center font-bold">10</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Data Synchronization</td>
+                                <td class="p-4">Ensures that removal from queue and addition to room occupancy happens atomically/correctly.</td>
+                                <td class="p-4 text-center font-bold">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const state = {
+            studentName: "Jimin",
+            roomA: ["Matias", "Elena", "Kael", "Sasha"],
+            queue: ["Arlo", "Lumi"],
+            message: "",
+            view: "main" 
+        };
+
+        const display = document.getElementById('display');
+
+        function render() {
+            display.innerHTML = '';
+            
+            if (state.view === "main") {
+                display.innerHTML = `
+                    <div class="muted-text">--- SYSTEM BOOT ---</div>
+                    <div class="highlight-text mt-4">LIBRARY MANAGEMENT SYSTEM</div>
+                    <div class="mt-4">
+                        <button class="console-btn" onclick="setView('student')">1. LOGIN AS STUDENT</button>
+                        <button class="console-btn" onclick="setView('librarian')">2. LOGIN AS LIBRARIAN (ADMIN)</button>
+                    </div>
+                `;
+            } 
+            else if (state.view === "student") {
+                display.innerHTML = `
+                    <div class="highlight-text">=== Student Menu (${state.studentName}) ===</div>
+                    <div class="mt-4 space-y-1">
+                        <div>1. View available books</div>
+                        <div>2. Borrow books</div>
+                        <div>3. View borrowed books</div>
+                        <div>4. Return books</div>
+                        <div class="success-text">5. Book a seat in Room A</div>
+                        <div>6. Logout</div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="text-xs mb-2 text-slate-400">Choose an option:</div>
+                        <button class="console-btn" onclick="setView('student_room_a')">SELECT 5</button>
+                        <button class="console-btn" onclick="setView('main')">SELECT 6 (LOGOUT)</button>
+                    </div>
+                `;
+            }
+            else if (state.view === "student_room_a") {
+                display.innerHTML = `
+                    <div class="highlight-text">[Room A booking menu]</div>
+                    <div class="mt-4 p-4 border border-slate-700 bg-slate-900/50 rounded-lg">
+                        <div class="text-sm">Room A Occupancy: <span class="highlight-text">${state.roomA.length}/5</span></div>
+                        <div class="mt-2">Would you like to book a seat? (Y/N)</div>
+                    </div>
+                    ${state.message ? `<div class="mt-4 ${state.message.includes('Success') ? 'success-text' : 'warning-text'} font-bold">${state.message}</div>` : ''}
+                    <div class="mt-4">
+                        <button class="console-btn px-8" onclick="studentBookConfirm()">YES (Y)</button>
+                        <button class="console-btn px-8" onclick="setView('student')">NO (N / BACK)</button>
+                    </div>
+                `;
+            }
+            else if (state.view === "librarian") {
+                display.innerHTML = `
+                    <div class="highlight-text">=== Librarian Menu (Admin) ===</div>
+                    <div class="mt-4 space-y-1">
+                        <div>1. Add new books</div>
+                        <div>2. View all books</div>
+                        <div>3. View pending book borrow requests</div>
+                        <div>4. Approve/decline book borrow requests</div>
+                        <div class="success-text">5. Approve/decline seat booking requests</div>
+                        <div>6. Logout</div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="text-xs mb-2 text-slate-400">Choose an option:</div>
+                        <button class="console-btn" onclick="setView('librarian_process')">SELECT 5</button>
+                        <button class="console-btn" onclick="setView('main')">SELECT 6 (LOGOUT)</button>
+                    </div>
+                `;
+            }
+            else if (state.view === "librarian_process") {
+                const nextStudent = state.queue.length > 0 ? state.queue[0] : "NONE";
+                display.innerHTML = `
+                    <div class="highlight-text">[Process Room A Requests]</div>
+                    <div class="mt-2">Room A Occupancy: <span class="highlight-text">${state.roomA.length}/5</span></div>
+                    <div class="mt-1">Pending Requests: <span class="warning-text">${state.queue.length}</span></div>
+                    
+                    <div class="mt-6 p-4 border border-slate-700 bg-slate-900/50 rounded-lg">
+                        <div class="muted-text text-[10px] uppercase tracking-widest mb-1">REQUEST SEQUENCE HEAD:</div>
+                        <div class="text-xl">Waiting: <span class="success-text">${nextStudent}</span></div>
+                    </div>
+
+                    ${state.message ? `<div class="mt-4 error-text font-bold">${state.message}</div>` : ''}
+
+                    <div class="mt-8 flex gap-2">
+                        <button class="console-btn px-6 py-2" onclick="librarianApprove()">A - APPROVE</button>
+                        <button class="console-btn px-6 py-2" onclick="librarianDecline()">D - DECLINE</button>
+                        <button class="console-btn px-6 py-2" onclick="setView('librarian')">EXIT (0)</button>
+                    </div>
+
+                    <div class="mt-10">
+                        <div class="muted-text text-[10px] uppercase mb-1">Inside Room A:</div>
+                        <div class="text-xs italic text-slate-300 font-medium">${state.roomA.join(", ") || "No one"}</div>
+                    </div>
+                `;
+            }
+            state.message = "";
+        }
+
+        function setView(v) {
+            state.view = v;
+            state.message = "";
+            render();
+        }
+
+        function studentBookConfirm() {
+            const user = state.studentName;
+            if (state.roomA.includes(user)) {
+                state.message = "(!) You are already inside Room A.";
+            } else if (state.queue.includes(user)) {
+                state.message = "(!) You are already in the request queue.";
+            } else {
+                state.queue.push(user);
+                state.message = "Success: Request added to queue.";
+            }
+            render();
+        }
+
+        function librarianApprove() {
+            if (state.queue.length === 0) {
+                state.message = "(!) Queue is empty.";
+            } else if (state.roomA.length >= 5) {
+                state.message = "ERROR: Room A is full (5/5).";
+            } else {
+                const student = state.queue.shift();
+                state.roomA.push(student);
+            }
+            render();
+        }
+
+        function librarianDecline() {
+            if (state.queue.length > 0) {
+                state.queue.shift();
+            } else {
+                state.message = "(!) Queue is empty.";
+            }
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
